@@ -1,77 +1,77 @@
 {
   "loader": "Build/97a1d339a0dcce0dd8189200a708fa5b.loader.js",
   "config": {
-    "dataUrl": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb",
+    "dataUrl": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb",
     "frameworkUrl": "Build/a6cbbb6097d09edaac37c2adb62ae809.framework.js.unityweb",
-    "codeUrl": "Build/3306ed6e3a5af653e07cef7fafca3af2.wasm.unityweb",
+    "codeUrl": "Build/393c4aa09bcbe136d016c7c16b0ac199.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "子时已到",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb": {
-      "bytes": 200736189,
+    "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb": {
+      "bytes": 200737063,
       "parts": [
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-000",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "08d320e27f5622e8d89c839c49fb0d34983b4e25b18411953daefffe741a22cd"
+          "sha256": "4179babf4e9b7e82a7b9fdb259465737ca3c189d5c211114cf5ceba2d94f010a"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-001",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "1043c5e9b2b23334a0c90cd732220b327506fd9bb8c66d9744d0c06a47df1cd9"
+          "sha256": "0412d166c5b745eed73f5dad0839bdbabb99b6a174a0a17bc25bea65e973dacf"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-002",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-002",
           "bytes": 16777216,
-          "sha256": "40bdf8d6b94dfebfef038c8a07c25ffb8c487bdc4a67e717684f2361d3f94bb5"
+          "sha256": "6eebc8a64abb7da42b9c9e5d5e3c2d1024310b5878497ebcfa7a1c6fd57c760b"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-003",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-003",
           "bytes": 16777216,
-          "sha256": "5a1eaa7010df5573bce4245056b77fae213817969a6f0e1bfce789ae5589b485"
+          "sha256": "393b58655e8b9acf7557d590da6b89efd87683eccd95137503b240f875cd1046"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-004",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-004",
           "bytes": 16777216,
-          "sha256": "e413bbe1174d4f790f5b49b03b51e80f73a7cf8ee5c17ce3fbbe55f49ced2f72"
+          "sha256": "23853e55f03a36bbcec312eaa870c7a95d44d4ab289065921156e0a098469a76"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-005",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-005",
           "bytes": 16777216,
-          "sha256": "e074098103b7284ef26ce8a6823360848412e9156118750def8037bfecd3f080"
+          "sha256": "2f09d82bc3c20b6d1a31ee1b0b4ad7de99366c08cdbc1f4ded51d1a6b94a7283"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-006",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-006",
           "bytes": 16777216,
-          "sha256": "85ff3a4c5c456f8e1ee854a1d76157a9c01a4b2196fa777d59fe42e7bc4a3a71"
+          "sha256": "8fb55b6ed2de741406997eda26a74ee22142b223d690c52e6961fb87eea52cc4"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-007",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-007",
           "bytes": 16777216,
-          "sha256": "757747fecc7b125b607e2c670a77e8795f90719dc6771ade5884a034284bbede"
+          "sha256": "3004d36cd1985bc5e5504de4088e1bef64f25ebfa914079434808a97fff762c8"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-008",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-008",
           "bytes": 16777216,
-          "sha256": "9e17e6dfc80c6a7d19f7e20ec71aba3880a6258a9f4728caaca65ffddbd7b602"
+          "sha256": "c265b85f3a1fe3fb6901787779603ec76e59b2474ed4c92027961bb25057a42b"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-009",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-009",
           "bytes": 16777216,
-          "sha256": "a1403ea212a2c0d9a600c2d6f91640b61c0ca654f4e821858c1be1a2a9c917c0"
+          "sha256": "feb37dfac90a768ade2a5939f9a5e01f11c6889f583322fd3cce8a81af225851"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-010",
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-010",
           "bytes": 16777216,
-          "sha256": "b4f05bd1e7d4501c7e10ab32c804b88d4a913890e23bf7659714ea6a6222bd31"
+          "sha256": "18d0a43b309fc9b5d77c7512a1279b117ca600908569d7acdb2ec2faac7a2499"
         },
         {
-          "url": "Build/6df6f7b5ab00af5664fd8d0cda87a604.data.unityweb.part-011",
-          "bytes": 16186813,
-          "sha256": "b1e671446e219cdfdc47eef79bc77f4ba1712f651ac8b9f6d09c65f397598780"
+          "url": "Build/0cf808e2f1a8a3b65f383c25122e1aea.data.unityweb.part-011",
+          "bytes": 16187687,
+          "sha256": "06555cfa5bc28a8a19671fb8cd26dfcc3b51bd5476352ff5ede0c4dc15615d6e"
         }
       ]
     }
