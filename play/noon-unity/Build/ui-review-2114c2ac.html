@@ -251,5 +251,27 @@ document.getElementById('qa-state').textContent=info.concat(s.controls.map(c=>c.
 })();
 
 </script>
+<section style="position:fixed;bottom:0;left:0;z-index:25;padding:.4rem;background:#141828;color:white"><button type="button" id="check-delivery">核对公开版本</button> <output id="digest-status"></output></section>
+<script>
+document.getElementById('check-delivery').addEventListener('click',async function(){
+ this.disabled=true;
+ const expected=Object.entries({".nojekyll":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","Build/166af6d7d3573f971725e1ff1386a108.data.unityweb.part-000":"f99591fb8dc4aec1c1e7ff05765064a7c73adb0b3844396e687bf59db6c1e8fb","Build/166af6d7d3573f971725e1ff1386a108.data.unityweb.part-001":"90b946219818d7eac2c0ae19b95a7d0ed29ef5df8f4a4584329ef199e0bc244e","Build/166af6d7d3573f971725e1ff1386a108.data.unityweb.part-002":"9269cff4cfaa062def2fea4251fd73f12d46f2ed2e2dd4d733b352aa119ca051","Build/166af6d7d3573f971725e1ff1386a108.data.unityweb.part-003":"84f49f11d1a90164a8f6f31af3bdb081e5d6fe7c2f7182dcb065c0d9ca2382f9","Build/7766d1b544cec04445ad97a93faf4bbe.wasm.unityweb":"7c4c41c2790a519ce29bd91788f0972476ffd420eb5030befcd9e6ccf48b7998","Build/7dd22e0a0f0be506495223eb2e986af2.framework.js.unityweb":"9c9afeafc60f89d5f038915276f1c4d3e22b7efba0c5ec9178931e659eaf7a6c","Build/ac5d301e7a64d6e03bf2b518747d4a22.loader.js":"acbb7a211ea01870153e2df7ceb6396a94dd7be015941bd1b49f369d0f0eecde","StreamingAssets/noon-art/activities-a1c8424aac800c593c2d.bundle":"a1c8424aac800c593c2dd970d78e92eb8bfe87abff5f86df63808f6d3285bdaf","StreamingAssets/noon-art/activities-caedc01e6daed62f4374.bundle":"caedc01e6daed62f4374a8d2d253d58b3a9dafe17e49f7ebdc73d0fe4d842491","StreamingAssets/noon-art/home-498dd13984819ff20c38.bundle":"498dd13984819ff20c38036f3d0a8ee5b384bb530433570bd2fbc14771586e55","StreamingAssets/noon-art/home-529646dc3e4c13758bc3.bundle":"529646dc3e4c13758bc3036304917e3f3925c6e4c4329b8e74c6b902be1ee71a","StreamingAssets/noon-art/home-728c42b5b37fddca2145.bundle":"728c42b5b37fddca21450a1a84f9b3da1240076e8d13030a222dac850bf5247e","StreamingAssets/noon-art/home-78bcd5cbe8d28d0ad9e7.bundle":"78bcd5cbe8d28d0ad9e7e7887f63707ffd7ab715d993f3f1fe07fff50065c380","StreamingAssets/noon-art/home-d3fc1ea78189a8ba7ec1.bundle":"d3fc1ea78189a8ba7ec1de41095415b688a67212b13c8eaafe3d903b4e0976f4","StreamingAssets/noon-art/pages-62205dc329f8516d0c91.bundle":"62205dc329f8516d0c914b766a533487eb722b4856fe84951a53d212097221f9","StreamingAssets/noon-art/pages-9433c17320c451e07f94.bundle":"9433c17320c451e07f94f6d2a5748dca14d081d47c6d9d35edb2f8630bf1f487","StreamingAssets/noon-art/pages-b3b50df79f684d2e2131.bundle":"b3b50df79f684d2e21314efc2e7e313f0f21b0abedea335ffbfbfefc595fe0cf","StreamingAssets/noon-art/pages-d73d6fb7a9dbd9b925ce.bundle":"d73d6fb7a9dbd9b925cecfa9e9c39e1758340c4b8e36aa6ec7c6ef99305c79c0","StreamingAssets/noon-art/pages-fdbcd273b52d312181aa.bundle":"fdbcd273b52d312181aa85e2f11cc384896d32823cac5917b69b145a6e12132e","assets/boot-number.ttf":"1feb05f9c313429577c48e6244804ce7fd7516e4a99c15232327dc325a12736f","assets/boot-text.ttf":"e2d62f875c6ece772868bb5a7b86302d4cd8fd1e410ff19c22a7be33575ded2e","assets/progress-fill.png":"6fd4cc7e1abcb9be5d169784f3ebffc389938ca27337430a9463f2cafbfbab8c","assets/progress-frame.png":"c224ca486e56c7305b621b230a78cc09782ecc043a6869833ea4e1d4d3afe80d","build.json":"560a8f7cec90003970809361116df51cecb109250052da343003bb8ca7470fa0","font-licenses/DouyinSans-OFL.txt":"a6d5700a002ea32bcfbe3310253d603997683dac8ac63777e375d06c07c30ea6","font-licenses/Licenses/ChillRoundF-OFL.txt":"d45891f8adfd21368c98e803603df1f575ff3fc4a6ec713ba7ccf0e3cba15b28","font-licenses/Licenses/Nunito-OFL.txt":"580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65","font-licenses/LilitaOne-OFL.txt":"255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1","font-licenses/MaShanZheng-OFL.txt":"d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08","font-licenses/MiSans-License.pdf":"4a93a27cd2bd81b3b5ecfd0a853144a876fa26938a93a68443c67d74172fcb86","font-licenses/OFL.txt":"6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2","icon.png":"7f7a810aaf6c17ef627d3c46fb25aabb80abfea2b74f8fa73748cb3f72167328","index.html":"2936baca31ec2b70b955bc24ff924450acc3c103d090e8e179236fd4db0f2320","loading.jpg":"894620068b8f126607c0759f99b411f6dd1c02f715203b1dd1c82b367ef96883","title.png":"a83702502cb0f221408d968ee32059daaadcfa22e17bee0f08b25a5b98c38d68","web-player.js":"c69ac7cf85a40037e623bf00eb977517d84d89d94911e566cd27c466f1125ad7"}), status=document.getElementById('digest-status');
+ let current=0;
+ try {
+   for (const [name,sha] of expected) {
+     status.textContent=current+'/'+expected.length+' '+name;
+     const url=new URL(name,document.baseURI);
+     url.searchParams.set('v','2114c2ac');
+     const response=await fetch(url,{cache:'no-cache'});
+     if (!response.ok) throw Error(name+' HTTP '+response.status);
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+     if (hash!==sha) throw Error(name+' 哈希不一致');
+     current++;
+   }
+   status.textContent=current+'/'+expected.length+' 项 SHA-256 一致';
+ } catch(e) { status.textContent=e.message; }
+ this.disabled=false;
+});
+</script>
 </body>
 </html>
