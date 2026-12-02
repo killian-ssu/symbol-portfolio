@@ -36,7 +36,7 @@
     #error{font-size:13px;line-height:1.6;color:#ffe6d2;background:#071b38e6;border-radius:8px;padding:10px;margin:0}
     #storage-warning{position:absolute;bottom:8px;left:8px;right:8px;z-index:5;padding:10px;background:#4d261fee;border-radius:8px;font-size:12px;text-align:center}
     .hidden{display:none!important}#loading.done{pointer-events:none;opacity:0;transition:opacity .22s}#play-hint{position:fixed;right:24px;bottom:22px;color:#7a9dad;font-size:12px;line-height:1.8;text-align:right;pointer-events:none}
-    @media(max-width:760px){#game{width:100vw;max-width:none}#play-hint{display:none}}
+    @media(max-width:760px),(pointer:coarse){#game{width:100vw;max-width:none}#play-hint{display:none}}
     @media(max-width:1100px){#play-hint{display:none}}
     @media(prefers-reduced-motion:reduce){#loading.done{transition:none}}
   </style>
@@ -44,8 +44,8 @@
 <body>
   <main id="game" aria-label="子时已到游戏">
     <canvas id="unity-canvas" width="720" height="1334" tabindex="0" aria-label="游戏画面：长按瞄准，松手射击"></canvas>
+    <div id="loading-safe-area" aria-hidden="true"></div>
     <section id="loading" aria-label="正在加载子时已到">
-      <div id="loading-safe-area"></div>
       <div id="loading-art">
       <img hidden id="logo" src="title.png?v=a83702502cb0" alt="子时已到">
       <div class="loading-progress">
@@ -65,6 +65,6 @@
     <div id="storage-warning" class="hidden" role="status">当前浏览器无法持久保存进度，关闭页面后可能丢失。建议使用普通模式的 Safari 或 Chrome。</div>
   </main>
   <aside id="play-hint">长按瞄准，松手射击<br>推荐竖屏 · 各浏览器独立保存进度</aside>
-  <script src="web-player.js?v=c69ac7cf85a4"></script>
+  <script src="web-player.js?v=afe531cdfcb1"></script>
 </body>
 </html>
