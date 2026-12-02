@@ -1,37 +1,27 @@
 {
-  "loader": "Build/5e4e6c48f207010a54baa97eef5465fe.loader.js",
+  "loader": "Build/532c49da39c182491d2ce0ea38f1752b.loader.js",
   "config": {
-    "dataUrl": "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb",
-    "frameworkUrl": "Build/8892b2a06682014560e78545ac8f9cb8.framework.js.unityweb",
-    "codeUrl": "Build/904845cd547d3a04599652f1702efe6d.wasm.unityweb",
+    "dataUrl": "Build/248240ef6aadf62847128106b1c19161.data.unityweb",
+    "frameworkUrl": "Build/6cc06dfad9d02a2a29295fa1f995b1c3.framework.js.unityweb",
+    "codeUrl": "Build/23f2aaa081a2baba7cb43848dda58208.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "子时已到",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb": {
-      "bytes": 52695402,
+    "Build/248240ef6aadf62847128106b1c19161.data.unityweb": {
+      "bytes": 27588426,
       "parts": [
         {
-          "url": "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb.part-000",
+          "url": "Build/248240ef6aadf62847128106b1c19161.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "031e6e60d21cddf3f01cc8d14cc355ef4bd3db2f55bac3e6a90a916e2eb788e5"
+          "sha256": "704ff0735336a0bb441d5889fd2f9c45501aa705b4d60defb1142715e98bd2e4"
         },
         {
-          "url": "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb.part-001",
-          "bytes": 16777216,
-          "sha256": "cdf5cd39f3e8af92ec427195a3acb5515ea193992f4e886d7d3a45346cdcacf9"
-        },
-        {
-          "url": "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb.part-002",
-          "bytes": 16777216,
-          "sha256": "2f32d68fbfe1d2782bdda3f052ca5ba986f60ea6f63b5919c2234d5fc356c7c0"
-        },
-        {
-          "url": "Build/e5bf44fad29da5750cadcac72ec86738.data.unityweb.part-003",
-          "bytes": 2363754,
-          "sha256": "6e9f69a54c3fd58e0711570ffcfb4fa9ef7e1cddd4c550d6fc52ea4a104aaf22"
+          "url": "Build/248240ef6aadf62847128106b1c19161.data.unityweb.part-001",
+          "bytes": 10811210,
+          "sha256": "141b527718b811ea64eada8a0723cd0f59bc9f8658f4942c36b2b867e8d4917f"
         }
       ]
     }
