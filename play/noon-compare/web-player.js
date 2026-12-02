@@ -5,7 +5,9 @@
   let instance, starting = false, suspended = false, failed = false, progress = 0;
   function layoutLoading() {
     const game = $('game').getBoundingClientRect(), safe = $('loading-safe-area').getBoundingClientRect();
-    const unit = Math.max(game.width / 720, game.height / 1600), artTop = (game.height - 1600 * unit) / 2;
+    const wide = game.width > game.height;
+    const unit = wide ? Math.min(safe.width / 720, safe.height / 1430) : Math.max(game.width / 720, game.height / 1600);
+    const artTop = (game.height - 1600 * unit) / 2;
     const art = $('loading-art');
     art.style.width = `${720 * unit}px`; art.style.height = `${1600 * unit}px`; art.style.setProperty('--u', `${unit}px`);
     const footerLift = Math.max(0, artTop + 1446 * unit - (safe.bottom - game.top));
