@@ -1,27 +1,27 @@
 {
-  "loader": "Build/a4867b85992aee1f879625bf8f72f284.loader.js",
+  "loader": "Build/8fa641c391425e3163c4b28af372183c.loader.js",
   "config": {
-    "dataUrl": "Build/6329e8418b959234a5cd4697ffc2bb1f.data.unityweb",
+    "dataUrl": "Build/c78e989deec5704a750006856b2dcb56.data.unityweb",
     "frameworkUrl": "Build/7fa486ea18029b41be536a4260d0a217.framework.js.unityweb",
-    "codeUrl": "Build/d53565382567883c5ef7aef079c120f0.wasm.unityweb",
+    "codeUrl": "Build/ba7b26611d11f753bc2ac3022e32977b.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "子时已到",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/6329e8418b959234a5cd4697ffc2bb1f.data.unityweb": {
-      "bytes": 29198304,
+    "Build/c78e989deec5704a750006856b2dcb56.data.unityweb": {
+      "bytes": 29033281,
       "parts": [
         {
-          "url": "Build/6329e8418b959234a5cd4697ffc2bb1f.data.unityweb.part-000",
+          "url": "Build/c78e989deec5704a750006856b2dcb56.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "6bbc2f7a496418a335ac39ccff5bc310a9a702ba0c66ed76cf04821cc485b205"
+          "sha256": "1c2f75646170997a1e97f58396544ae91d8bf9a58533b1f8a8218be837e66c6d"
         },
         {
-          "url": "Build/6329e8418b959234a5cd4697ffc2bb1f.data.unityweb.part-001",
-          "bytes": 12421088,
-          "sha256": "6e78380a3355b5169cc4d5263774986bfcb1df4c550b07a24eae1e6319befe04"
+          "url": "Build/c78e989deec5704a750006856b2dcb56.data.unityweb.part-001",
+          "bytes": 12256065,
+          "sha256": "e6ca3d8b8e9e8b71a8331508f8875ba01cc62a5ef06ce65cda6a3f8392598fe8"
         }
       ]
     }
