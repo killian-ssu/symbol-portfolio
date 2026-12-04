@@ -9,8 +9,8 @@
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="preload" href="loading-portrait.jpg?v=6ca9c99ac61c" as="image" media="(max-aspect-ratio: 669/1000)">
-  <link rel="preload" href="loading-square.jpg?v=a0b91fdcaab1" as="image" media="(min-aspect-ratio: 67/100) and (max-aspect-ratio: 1519/1000)">
-  <link rel="preload" href="loading-wide.jpg?v=cc2a3c4526ab" as="image" media="(min-aspect-ratio: 152/100)">
+  <link rel="preload" href="loading-square.jpg?v=f897b1cfef94" as="image" media="(min-aspect-ratio: 67/100) and (max-aspect-ratio: 1519/1000)">
+  <link rel="preload" href="loading-wide.jpg?v=39a8015944c0" as="image" media="(min-aspect-ratio: 152/100)">
   <link rel="preload" href="cover-logo.png?v=eccf40d33d75" as="image">
   <style>
     @font-face{font-family:NoonBoot;src:url('assets/boot-text.ttf?v=dbd135d5f5bc') format('truetype');font-display:swap}
@@ -23,10 +23,10 @@
       --u:.6px;--logo-x:50%;--logo-y:15%;--logo-w:84%;--logo-h:19%;--footer-x:50%;--footer-y:86%}
     #loading::before{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,#180e31a0);pointer-events:none}
     @media(min-aspect-ratio:67/100){
-      #loading{background-image:url('loading-square.jpg?v=a0b91fdcaab1');background-position:50% 44%;--logo-y:13%;--logo-w:72%;--logo-h:16%}
+      #loading{background-image:url('loading-square.jpg?v=f897b1cfef94');background-position:50% 44%;--logo-y:13%;--logo-w:72%;--logo-h:16%}
     }
     @media(min-aspect-ratio:152/100){
-      #loading{background-image:url('loading-wide.jpg?v=cc2a3c4526ab');background-position:var(--cover-x,64%) 50%;--logo-x:26.8%;--logo-y:32.5%;--logo-w:43%;--logo-h:28%;--footer-x:26.8%;--footer-y:62%}
+      #loading{background-image:url('loading-wide.jpg?v=39a8015944c0');background-position:var(--cover-x,64%) 50%;--logo-x:26.8%;--logo-y:32.5%;--logo-w:43%;--logo-h:28%;--footer-x:26.8%;--footer-y:62%}
       #loading::before{height:28%}
     }
     #loading-safe-area{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);visibility:hidden;pointer-events:none}
