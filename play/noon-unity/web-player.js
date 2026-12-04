@@ -3,26 +3,33 @@
   const $ = id => document.getElementById(id);
   const originalFetch = window.fetch.bind(window);
   let instance, starting = false, suspended = false, failed = false, progress = 0;
+  const loading = $('loading'), safeArea = $('loading-safe-area'), logo = $('logo');
   function layoutLoading() {
-    const game = $('game').getBoundingClientRect(), safe = $('loading-safe-area').getBoundingClientRect();
-    const wide = game.width > game.height;
-    const unit = wide ? Math.min(safe.width / 720, safe.height / 1430) : Math.max(game.width / 720, game.height / 1600);
-    const artTop = (game.height - 1600 * unit) / 2;
-    const art = $('loading-art');
-    art.style.width = `${720 * unit}px`; art.style.height = `${1600 * unit}px`; art.style.setProperty('--u', `${unit}px`);
-    const footerLift = Math.max(0, artTop + 1446 * unit - (safe.bottom - game.top));
-    document.querySelector('.loading-progress').style.transform = `translateY(${-footerLift}px)`;
-    const preferredWidth = 679.685512 * unit, preferredHeight = 271.805654 * unit;
-    const scale = Math.min(1, Math.max(.01, (safe.width - 32 * unit) / preferredWidth));
-    const width = preferredWidth * scale, height = preferredHeight * scale;
-    const desiredX = (game.width - 720 * unit) / 2 + 360.086572 * unit;
-    const desiredY = artTop + 400 * unit;
-    const centerX = Math.max(safe.left - game.left + 16 * unit + width / 2, Math.min(desiredX, safe.right - game.left - 16 * unit - width / 2));
-    const centerY = Math.max(safe.top - game.top + 16 * unit + height / 2, Math.min(desiredY, safe.bottom - game.top - 16 * unit - height / 2));
-    const logo = $('logo');
-    logo.style.width = `${width}px`;logo.style.left = `${centerX - (game.width - 720 * unit) / 2 - width / 2}px`;logo.style.top = `${centerY - artTop - height / 2}px`;
+    if (loading.classList.contains('done')) return;
+    const bounds = loading.getBoundingClientRect(), safe = safeArea.getBoundingClientRect();
+    const aspect = bounds.width / bounds.height;
+    const wide = aspect >= 1.52, square = !wide && aspect >= .67;
+    const spread = Math.max(0, Math.min(1, (aspect - 1.52) / .18));
+    const column = safe.width * (wide ? .39 + .04 * spread : square ? .72 : .86);
+    const x = safe.left - bounds.left + safe.width * (wide ? .236 + .032 * spread : .5);
+    const top = safe.top - bounds.top;
+    const ratio = logo.naturalHeight ? logo.naturalWidth / logo.naturalHeight : 2.2;
+    const titleWidth = Math.min(column, safe.height * (wide ? .28 : square ? .16 : .19) * ratio);
+    const unit = Math.min(column / 620, safe.height / (wide ? 690 : 790));
+    const metrics = {
+      '--u': unit,
+      '--logo-x': x, '--logo-y': top + safe.height * (wide ? .325 : square ? .13 : .15),
+      '--logo-w': titleWidth, '--logo-h': titleWidth / ratio,
+      '--footer-x': x, '--footer-y': top + safe.height * (wide ? .72 : .918) - 67 * unit,
+    };
+    for (const [property, value] of Object.entries(metrics)) loading.style.setProperty(property, `${value}px`);
+    loading.style.setProperty('--cover-x', `${70 - 6 * spread}%`);
   }
-  layoutLoading();new ResizeObserver(layoutLoading).observe($('game'));
+  layoutLoading();
+  const layoutObserver = new ResizeObserver(layoutLoading);
+  layoutObserver.observe(loading);
+  layoutObserver.observe(safeArea);
+  logo.addEventListener('load', layoutLoading);
   function setProgress(value) {
     // Unity's download/decompression callbacks are the only source of progress.
     progress = Math.max(progress, Math.min(1, value));
@@ -36,11 +43,8 @@
     failed = true;
     $('error').textContent = message;
     $('error').classList.remove('hidden');
-    $('status').textContent = '暂时未能进入巡夜';
     $('retry').classList.remove('hidden');
-    $('progress').classList.add('hidden');
-    $('percent').classList.add('hidden');
-    $('control-hint').classList.add('hidden');
+    document.querySelector('.loading-progress').classList.add('hidden');
   }
   function suspend() {
     if (!instance || suspended) return;
@@ -51,7 +55,7 @@
   window.addEventListener('pagehide', suspend);
   window.addEventListener('blur', suspend);
   window.addEventListener('focus', () => { suspended = false; });
-  $('unity-canvas').addEventListener('webglcontextlost', event => { event.preventDefault(); fail('浏览器暂时失去图形连接，请重新加载。'); $('loading').classList.remove('done'); });
+  $('unity-canvas').addEventListener('webglcontextlost', event => { event.preventDefault(); fail('浏览器暂时失去图形连接，请重新加载。'); loading.classList.remove('done'); layoutLoading(); });
   $('retry').addEventListener('click', () => location.reload());
   function installChunkFetch(files) {
     const base = new URL('./', location.href);
