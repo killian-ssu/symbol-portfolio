@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#081a35">
-  <meta name="description" content="子时已到：长按瞄准，松手射击。Unity 网页试玩。">
+  <meta name="description" content="子时已到：开局自动攻击，长按进入子弹时间。Unity 网页试玩。">
   <title>子时已到 · 网页试玩</title>
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -43,7 +43,7 @@
 </head>
 <body>
   <main id="game" aria-label="子时已到游戏">
-    <canvas id="unity-canvas" width="720" height="1334" tabindex="0" aria-label="游戏画面：长按瞄准，松手射击"></canvas>
+    <canvas id="unity-canvas" width="720" height="1334" tabindex="0" aria-label="游戏画面：开局自动攻击，长按进入子弹时间"></canvas>
     <div id="loading-safe-area" aria-hidden="true"></div>
     <section id="loading" aria-label="正在加载子时已到">
       <div id="loading-art">
@@ -54,7 +54,7 @@
           <div class="progress-track"><div id="progress-fill" class="empty"></div></div>
         </div>
         <span id="percent" aria-hidden="true">0%</span>
-        <p id="control-hint">长按瞄准，松手射击</p>
+        <p id="control-hint">开局自动攻击，长按进入子弹时间</p>
       </div>
       </div>
       <div id="load-error-actions">
@@ -64,7 +64,7 @@
     </section>
     <div id="storage-warning" class="hidden" role="status">当前浏览器无法持久保存进度，关闭页面后可能丢失。建议使用普通模式的 Safari 或 Chrome。</div>
   </main>
-  <aside id="play-hint">长按瞄准，松手射击<br>推荐竖屏 · 各浏览器独立保存进度</aside>
+  <aside id="play-hint">开局自动攻击，长按进入子弹时间<br>推荐竖屏 · 各浏览器独立保存进度</aside>
   <script src="web-player.js?v=afe531cdfcb1"></script>
 </body>
 </html>
