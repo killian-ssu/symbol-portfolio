@@ -4,6 +4,53 @@
   const originalFetch = window.fetch.bind(window);
   let instance, starting = false, suspended = false, failed = false, progress = 0;
   const loading = $('loading'), safeArea = $('loading-safe-area'), logo = $('logo');
+  const localized = {
+    es: {
+      preparing: 'Preparando la patrulla…', ready: 'Patrulla lista', retry: 'Recargar',
+      hint: 'Disparo automático · Mantén para ralentizar el tiempo',
+      progress: 'Progreso de carga', loading: 'Cargando la patrulla', game: 'Partida',
+      save: 'Cada navegador guarda su propio progreso.',
+      storage: 'Este navegador no puede guardar el progreso. Abre el juego en una ventana normal de Safari o Chrome.',
+      graphics: 'Se perdió la conexión gráfica. Recarga la página.',
+      download: 'Se interrumpió la descarga. Comprueba tu conexión y recarga.',
+      invalid: 'Los datos del juego están incompletos. Recarga la página.',
+      unsupported: 'Usa una versión reciente de Safari o Chrome para jugar.',
+      unavailable: 'El juego aún no está disponible. Inténtalo más tarde.',
+      failed: 'No se pudo iniciar el juego. Recarga la página.',
+      timeout: 'La carga tardó demasiado. Recarga la página.',
+    },
+    en: {
+      preparing: 'Preparing your patrol…', ready: 'Ready for patrol', retry: 'Reload',
+      hint: 'Autofire · Hold for bullet time',
+      progress: 'Loading progress', loading: 'Loading Midnight Watch', game: 'Midnight Watch',
+      save: 'Each browser saves its own progress.',
+      storage: 'This browser cannot save progress. Open the game in a standard Safari or Chrome window.',
+      graphics: 'The graphics connection was lost. Reload the page.',
+      download: 'Download interrupted. Check your connection and reload.',
+      invalid: 'The game data is incomplete. Reload the page.',
+      unsupported: 'Use a recent version of Safari or Chrome to play.',
+      unavailable: 'The game is not ready yet. Try again later.',
+      failed: 'Could not start the game. Reload the page.',
+      timeout: 'Loading took too long. Reload the page.',
+    },
+  };
+  let language = (navigator.language || 'en').toLowerCase().split('-')[0];
+  const copy = (key, zh) => localized[language]?.[key] ?? zh;
+  function applyLanguage(next) {
+    language = Object.hasOwn(localized, next) || next === 'zh' ? next : 'en';
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+    const hint = copy('hint', '开局自动攻击，长按进入子弹时间');
+    $('control-hint').textContent = hint;
+    $('play-hint').replaceChildren(hint, document.createElement('br'), copy('save', '推荐竖屏 · 各浏览器独立保存进度'));
+    $('storage-warning').textContent = copy('storage', '当前浏览器无法持久保存进度，关闭页面后可能丢失。建议使用普通模式的 Safari 或 Chrome。');
+    $('retry').textContent = copy('retry', '重新加载');
+    $('progress').setAttribute('aria-label', copy('progress', '游戏加载进度'));
+    loading.setAttribute('aria-label', copy('loading', '正在加载子时已到'));
+    $('game').setAttribute('aria-label', copy('game', '子时已到游戏'));
+    $('unity-canvas').setAttribute('aria-label', hint);
+  }
+  applyLanguage(language);
+  $('status').textContent = copy('preparing', '正在准备巡夜…');
   function layoutLoading() {
     if (loading.classList.contains('done')) return;
     const bounds = loading.getBoundingClientRect(), safe = safeArea.getBoundingClientRect();
@@ -55,7 +102,7 @@
   window.addEventListener('pagehide', suspend);
   window.addEventListener('blur', suspend);
   window.addEventListener('focus', () => { suspended = false; });
-  $('unity-canvas').addEventListener('webglcontextlost', event => { event.preventDefault(); fail('浏览器暂时失去图形连接，请重新加载。'); loading.classList.remove('done'); layoutLoading(); });
+  $('unity-canvas').addEventListener('webglcontextlost', event => { event.preventDefault(); fail(copy('graphics', '浏览器暂时失去图形连接，请重新加载。')); loading.classList.remove('done'); layoutLoading(); });
   $('retry').addEventListener('click', () => location.reload());
   function installChunkFetch(files) {
     const base = new URL('./', location.href);
@@ -70,12 +117,12 @@
           try {
             for (const part of entry.parts) {
               const response = await originalFetch(part.url, { signal });
-              if (!response.ok) throw new Error('资源下载中断，请重新加载。');
+              if (!response.ok) throw new Error(copy('download', '资源下载中断，请重新加载。'));
               const bytes = new Uint8Array(await response.arrayBuffer());
-              if (bytes.byteLength !== part.bytes) throw new Error('资源不完整，请重新加载。');
+              if (bytes.byteLength !== part.bytes) throw new Error(copy('invalid', '资源不完整，请重新加载。'));
               const digest = await crypto.subtle.digest('SHA-256', bytes);
               const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-              if (hash !== part.sha256) throw new Error('资源校验未通过，请重新加载。');
+              if (hash !== part.sha256) throw new Error(copy('invalid', '资源校验未通过，请重新加载。'));
               controller.enqueue(bytes);
             }
             controller.close();
@@ -101,42 +148,46 @@
           };
         });
       } catch { $('storage-warning').classList.remove('hidden'); }
-      if (!window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) throw new Error('此浏览器不支持游戏所需的图形功能，请使用新版 Safari 或 Chrome。');
+      if (!window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) throw new Error(copy('unsupported', '此浏览器不支持游戏所需的图形功能，请使用新版 Safari 或 Chrome。'));
       const response = await originalFetch('build.json', { cache: 'no-cache' });
-      if (!response.ok) throw new Error('游戏资源尚未就绪，请稍后重试。');
+      if (!response.ok) throw new Error(copy('unavailable', '游戏资源尚未就绪，请稍后重试。'));
       const build = await response.json();
       installChunkFetch(build.chunked || {});
       const config = { ...build.config, autoSyncPersistentDataPath: true,
         devicePixelRatio: Math.min(devicePixelRatio || 1, 2),
         matchWebGLToCanvasSize: true,
-        showBanner(message, type) { if (type === 'error') fail('游戏遇到问题，请重新加载。'); else console.warn(message); }
+        showBanner(message, type) { if (type === 'error') fail(copy('failed', '游戏遇到问题，请重新加载。')); else console.warn(message); }
       };
       await new Promise((resolve, reject) => {
         const script = document.createElement('script'); script.src = build.loader;
-        script.onload = resolve; script.onerror = () => reject(new Error('下载失败，请检查网络后重试。')); document.head.appendChild(script);
+        script.onload = resolve; script.onerror = () => reject(new Error(copy('download', '下载失败，请检查网络后重试。'))); document.head.appendChild(script);
       });
       instance = await createUnityInstance($('unity-canvas'), config, value => {
         setProgress(Math.min(.99, value));
-        $('status').textContent = '正在准备巡夜…';
+        $('status').textContent = copy('preparing', '正在准备巡夜…');
       });
       window.noonUnity = instance;
       // Keep the poster over Unity's internal boot until the real home screen is ready.
       await new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => { cleanup(); reject(new Error('进入巡夜超时，请重新加载。')); }, 60000);
+        const timeout = setTimeout(() => { cleanup(); reject(new Error(copy('timeout', '进入巡夜超时，请重新加载。'))); }, 60000);
         const ready = () => { if (window.noonWebState?.ready) { cleanup(); resolve(); } };
         function cleanup() { clearTimeout(timeout); window.removeEventListener('noon-state', ready); }
         window.addEventListener('noon-state', ready); ready();
       });
       if (failed) return;
       setProgress(1);
-      $('status').textContent = '巡夜准备完成';
+      $('status').textContent = copy('ready', '巡夜准备完成');
       // Start the shared short fade after a rendered readiness boundary.
       await new Promise(resolve => requestAnimationFrame(resolve));
       $('loading').classList.add('done');
       if (!document.hidden) $('unity-canvas').focus({ preventScroll: true });
-    } catch (error) { console.error(error); fail(error.message || '加载失败，请检查网络后重试。'); }
+    } catch (error) { console.error(error); fail(error.message || copy('failed', '加载失败，请检查网络后重试。')); }
   }
   // Loading itself needs no gesture. Unity unlocks audio on the first actual game input.
   start();
-  window.addEventListener('noon-state', () => { if (!document.hidden) suspended = false; });
+  window.addEventListener('noon-state', () => {
+    if (!document.hidden) suspended = false;
+    const next = window.noonWebState?.language;
+    if (next && next !== language) applyLanguage(next);
+  });
 })();
