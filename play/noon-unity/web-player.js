@@ -65,12 +65,21 @@
     const x = safe.left - bounds.left + safe.width * (wide ? .236 + .032 * spread : .5);
     const top = safe.top - bounds.top;
     const ratio = logo.naturalHeight ? logo.naturalWidth / logo.naturalHeight : 2.2;
-    const titleWidth = Math.min(column, safe.height * (wide ? .28 : square ? .16 : .19) * ratio);
+    let titleHeight = Math.min(column / ratio, safe.height * (wide ? .28 : .19));
+    let titleY = top + safe.height * (wide ? .325 : .15);
+    if (square) {
+      // The scarf starts 30% down the square painting. Cover crops 44% of the excess above it.
+      const side = Math.max(bounds.width, bounds.height);
+      const skyBottom = side * .30 - (side - bounds.height) * .44;
+      const titleTop = top + safe.height * .03;
+      titleHeight = Math.min(column / ratio, safe.height * .24, Math.max(safe.height * .16, skyBottom - titleTop));
+      titleY = titleTop + titleHeight / 2;
+    }
     const unit = Math.min(column / 620, safe.height / (wide ? 690 : 790));
     const metrics = {
       '--u': unit,
-      '--logo-x': x, '--logo-y': top + safe.height * (wide ? .325 : square ? .13 : .15),
-      '--logo-w': titleWidth, '--logo-h': titleWidth / ratio,
+      '--logo-x': x, '--logo-y': titleY,
+      '--logo-w': titleHeight * ratio, '--logo-h': titleHeight,
       '--footer-x': x, '--footer-y': top + safe.height * (wide ? .72 : .918) - 67 * unit,
     };
     for (const [property, value] of Object.entries(metrics)) loading.style.setProperty(property, `${value}px`);
