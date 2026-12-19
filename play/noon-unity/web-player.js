@@ -10,7 +10,7 @@
     es: {
       preparing: 'Preparando la patrulla…', ready: 'Patrulla lista', retry: 'Recargar',
       hint: 'Disparo automático · Mantén para ralentizar el tiempo',
-      progress: 'Progreso de carga', loading: 'Cargando la patrulla', game: 'Partida',
+      progress: 'Progreso de carga', loading: `Cargando ${logo.alt}`,
       save: 'Cada navegador guarda su propio progreso.',
       storage: 'Este navegador no puede guardar el progreso. Abre el juego en una ventana normal de Safari o Chrome.',
       graphics: 'Se perdió la conexión gráfica. Recarga la página.',
@@ -25,7 +25,7 @@
     en: {
       preparing: 'Preparing your patrol…', ready: 'Ready for patrol', retry: 'Reload',
       hint: 'Autofire · Hold for bullet time',
-      progress: 'Loading progress', loading: 'Loading Midnight Watch', game: 'Midnight Watch',
+      progress: 'Loading progress', loading: `Loading ${logo.alt}`,
       save: 'Each browser saves its own progress.',
       storage: 'This browser cannot save progress. Open the game in a standard Safari or Chrome window.',
       graphics: 'The graphics connection was lost. Reload the page.',
@@ -49,8 +49,8 @@
     $('storage-warning').textContent = copy('storage', '当前浏览器无法持久保存进度，关闭页面后可能丢失。建议使用普通模式的 Safari 或 Chrome。');
     $('retry').textContent = copy('retry', '重新加载');
     $('progress').setAttribute('aria-label', copy('progress', '游戏加载进度'));
-    loading.setAttribute('aria-label', copy('loading', '正在加载子时已到'));
-    $('game').setAttribute('aria-label', copy('game', '子时已到游戏'));
+    loading.setAttribute('aria-label', copy('loading', `正在加载 ${logo.alt}`));
+    $('game').setAttribute('aria-label', logo.alt);
     $('unity-canvas').setAttribute('aria-label', hint);
   }
   applyLanguage(language);
