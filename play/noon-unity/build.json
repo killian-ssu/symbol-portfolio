@@ -1,32 +1,32 @@
 {
-  "loader": "Build/c9e350d1d62ca00dd125decc17e17773.loader.js",
+  "loader": "Build/4cea34231d974324af22daef81a1865b.loader.js",
   "config": {
-    "dataUrl": "Build/c4973bf8885eb5d4f0df704ebd531e0a.data.unityweb",
+    "dataUrl": "Build/ba6c713d2579c7a3fa1e738fb0a38a3b.data.unityweb",
     "frameworkUrl": "Build/9481f326295690459da186ca03a9d5e2.framework.js.unityweb",
-    "codeUrl": "Build/479693d226e5c001202c271389719b70.wasm.unityweb",
+    "codeUrl": "Build/f5268be75c0f3160bf71091631638dd8.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "子时已到",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/c4973bf8885eb5d4f0df704ebd531e0a.data.unityweb": {
-      "bytes": 37966645,
+    "Build/ba6c713d2579c7a3fa1e738fb0a38a3b.data.unityweb": {
+      "bytes": 37970408,
       "parts": [
         {
-          "url": "Build/c4973bf8885eb5d4f0df704ebd531e0a.data.unityweb.part-000",
+          "url": "Build/ba6c713d2579c7a3fa1e738fb0a38a3b.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "630068d62174300ed4e8e42066fffcf64fd737e77290282715bc27c49d73b7fd"
+          "sha256": "1abf465ff695d2c9fd465cfb7e2f0886c8209d4d21f69b280fadac1d8d5a1947"
         },
         {
-          "url": "Build/c4973bf8885eb5d4f0df704ebd531e0a.data.unityweb.part-001",
+          "url": "Build/ba6c713d2579c7a3fa1e738fb0a38a3b.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "5a946a135036dba0ace8ecf7f4d0141c5b9c57653c95e0b118dbe5faddd9b6ae"
+          "sha256": "e4f60a8bc132953b9e936d158b3636765be53e978ad7b72656f871329102c4fd"
         },
         {
-          "url": "Build/c4973bf8885eb5d4f0df704ebd531e0a.data.unityweb.part-002",
-          "bytes": 4412213,
-          "sha256": "a49100475049f0312a093b902109038834b27ae78d8d95f6be25b8b4b900c26c"
+          "url": "Build/ba6c713d2579c7a3fa1e738fb0a38a3b.data.unityweb.part-002",
+          "bytes": 4415976,
+          "sha256": "f81dfc7a27a69660a5c15262e378959f03dadf8c464b78726654a3add5564948"
         }
       ]
     }
