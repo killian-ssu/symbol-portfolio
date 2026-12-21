@@ -165,12 +165,17 @@ dialog p{color:#bbbcc6;margin:15px 0;font-size:13px}
 #deck.study .face :is(b,img,strong){visibility:hidden}
 .face strong{-webkit-text-stroke:.54cqw #281d36}
 @media(max-width:540px){.filmSteps button{padding:9px 0}}
+
+nav .shots{flex:1;white-space:nowrap;text-align:center;color:var(--dim);text-decoration:none;padding:8px 16px;font:inherit;font-weight:700}
+nav .shots:hover, nav .shots:focus-visible{color:var(--sun)}
+@media(max-width:1100px){nav button,nav .shots{padding-inline:10px;white-space:nowrap}}
+@media(max-width:420px){nav button,nav .shots{padding-inline:4px;font-size:13px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 40 40" fill="none"><path d="m3 26 17 9 17-9M3 19l17 9 17-9" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/><path d="M20 2 38 12 20 22 2 12Z" fill="currentColor"/><path fill="#17151b" d="m21 6-7 7h5l-1 5 8-8h-6z"/></svg><div><small>砰砰幽灵</small><h1>特效实验室</h1></div></div>
-  <nav><button id="skills">技能特效</button><button id="cards">镭射闪卡</button></nav>
+  <nav><button id="skills">技能特效</button><button id="cards">镭射闪卡</button><a href="projectiles.html" class="shots">飞弹特效</a></nav>
   <div class="actions"><button id="library"><i data-icon="book"></i>我的配方</button><button id="share"><i data-icon="link"></i>复制链接</button></div>
 </header>
 <main>
