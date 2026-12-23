@@ -1,32 +1,32 @@
 {
-  "loader": "Build/051eca69154e00d1ab2e204e265e3e56.loader.js",
+  "loader": "Build/df1eb1ef9d4bed5aeb6496d0ecef3d80.loader.js",
   "config": {
-    "dataUrl": "Build/a1165e24ff55347c67c8d93c60e350f3.data.unityweb",
-    "frameworkUrl": "Build/68f212d5e8d4f77624d89147d2df7fd9.framework.js.unityweb",
-    "codeUrl": "Build/1fa4a302a6948c3e55059ad2984ddf25.wasm.unityweb",
+    "dataUrl": "Build/797317f6b0717fb10f1377ea8d59693c.data.unityweb",
+    "frameworkUrl": "Build/999f204aa32313894bf3c7eafa9f3c49.framework.js.unityweb",
+    "codeUrl": "Build/009f3f65bab0e9424dbfdc47b0313f80.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "子时已到",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/a1165e24ff55347c67c8d93c60e350f3.data.unityweb": {
-      "bytes": 38448022,
+    "Build/797317f6b0717fb10f1377ea8d59693c.data.unityweb": {
+      "bytes": 38455152,
       "parts": [
         {
-          "url": "Build/a1165e24ff55347c67c8d93c60e350f3.data.unityweb.part-000",
+          "url": "Build/797317f6b0717fb10f1377ea8d59693c.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "9b5994c318461d8953d6c229db6a2ab8b47fd8b432edfea240969c1d6517f410"
+          "sha256": "bb9c3ed2d4fb8f8535e0fe27cf123262b5e18c6615a9e97f3bea7ad0239a896f"
         },
         {
-          "url": "Build/a1165e24ff55347c67c8d93c60e350f3.data.unityweb.part-001",
+          "url": "Build/797317f6b0717fb10f1377ea8d59693c.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "d45ea1a5721c55c140669bd930f6206b58f3d53697c83bb3b9a14d18c4b59134"
+          "sha256": "c50ea850017d9401c0a124c6d89441847f3956231931540a508eaa8439770933"
         },
         {
-          "url": "Build/a1165e24ff55347c67c8d93c60e350f3.data.unityweb.part-002",
-          "bytes": 4893590,
-          "sha256": "6c0e9c1caddb99ff4f4e223d306b9782470077939925cb6961ffbb33a0802f86"
+          "url": "Build/797317f6b0717fb10f1377ea8d59693c.data.unityweb.part-002",
+          "bytes": 4900720,
+          "sha256": "8f8dce8183da8f9d1e1791b65fcae4c8a942a320359f84a754d8b6fff6fb8fbf"
         }
       ]
     }
