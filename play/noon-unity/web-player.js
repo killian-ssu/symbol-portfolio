@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
+  const tapH5 = document.currentScript?.hasAttribute('data-tap-h5');
   const originalFetch = window.fetch.bind(window);
   let instance, starting = false, suspended = false, failed = false, progress = 0;
   const hallBundles = new Set();
@@ -99,6 +100,17 @@
     $('progress-fill').classList.toggle('empty', progress === 0);
     $('percent').textContent = `${percent}%`;
   }
+  let phase = '';
+  function tapStage(message, value) {
+    if (!tapH5 || failed || progress === 1 || phase === message) return;
+    phase = message;
+    $('status').textContent = phase;
+    setProgress(value);
+    clearTimeout(slowLoadTimer);
+    slowLoadTimer = setTimeout(() => {
+      offerReload(phase + '用时较长，可继续等待或重新加载。');
+    }, 30000);
+  }
   function offerReload(message) {
     $('error').textContent = message;
     $('error').classList.remove('hidden');
@@ -118,6 +130,10 @@
     $('retry').classList.add('hidden');
     document.querySelector('.loading-progress').classList.remove('hidden');
     if (!waitingForGame) return;
+    if (tapH5) {
+      tapStage(hallBundles.size ? '正在加载大厅 ' + hallBundles.size + '/4' : '正在进入游戏', .92);
+      return;
+    }
     // Slow startup is recoverable. Keep accepting the game's ready signal.
     slowLoadTimer = setTimeout(() => {
       offerReload(copy('slow', '游戏仍在加载，可以继续等待或重新加载。'));
@@ -186,8 +202,9 @@
   async function start() {
     if (starting) return; starting = true;
     try {
+      tapStage('正在检查存档', 0);
       try {
-        await new Promise((resolve, reject) => {
+        const probe = new Promise((resolve, reject) => {
           const request = indexedDB.open('NoonStorageCapability', 1);
           request.onupgradeneeded = () => request.result.createObjectStore('probe');
           request.onerror = () => reject(request.error);
@@ -198,12 +215,17 @@
             tx.onerror = () => { db.close(); reject(tx.error); };
           };
         });
+        if (tapH5) {
+          await Promise.race([probe, new Promise((_, reject) => setTimeout(reject, 2500))]);
+        } else await probe;
       } catch { $('storage-warning').classList.remove('hidden'); }
       if (!window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) throw new Error(copy('unsupported', '此浏览器不支持游戏所需的图形功能，请使用新版 Safari 或 Chrome。'));
+      tapStage('正在读取配置', .02);
       const response = await originalFetch('build.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error(copy('unavailable', '游戏资源尚未就绪，请稍后重试。'));
       const build = await response.json();
       installChunkFetch(build.chunked || {});
+      tapStage('正在载入引擎', .04);
       const config = { ...build.config, autoSyncPersistentDataPath: true,
         devicePixelRatio: Math.min(devicePixelRatio || 1, 2),
         matchWebGLToCanvasSize: true,
@@ -213,8 +235,20 @@
         const script = document.createElement('script'); script.src = build.loader;
         script.onload = resolve; script.onerror = () => reject(new Error(copy('download', '下载失败，请检查网络后重试。'))); document.head.appendChild(script);
       });
+      if (tapH5) {
+        config.cacheControl = () => 'no-store';
+        config.devicePixelRatio = Math.min(config.devicePixelRatio, 1440 / Math.max(1, $('unity-canvas').clientHeight));
+        config.onAbort = () => fail('游戏启动中断，请重新加载。');
+      }
+      tapStage('正在读取资源', .06);
       instance = await createUnityInstance($('unity-canvas'), config, value => {
         if (hallBundles.size || failed) return;
+        if (tapH5) {
+          if (value >= 1) tapStage('正在启动游戏', .91);
+          else if (value >= .9) tapStage('正在初始化引擎', .85);
+          else setProgress(.06 + .86 * value);
+          return;
+        }
         setProgress(Math.min(.9, value));
         $('status').textContent = copy('preparing', '正在准备巡夜…');
       });
@@ -226,6 +260,13 @@
     } catch (error) { console.error(error); fail(error.message || copy('failed', '加载失败，请检查网络后重试。')); }
   }
   // Loading itself needs no gesture. Unity unlocks audio on the first actual game input.
+  if (tapH5) {
+    window.addEventListener('unhandledrejection', event => {
+      if (progress < 1 && !failed && /WebAssembly|wasm|out of memory|RuntimeError/i.test(String(event.reason))) {
+        fail(phase + '时引擎异常，请重新加载。');
+      }
+    });
+  }
   start();
   window.addEventListener('noon-state', () => {
     if (!document.hidden) suspended = false;
