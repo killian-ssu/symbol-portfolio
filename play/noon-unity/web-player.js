@@ -39,11 +39,20 @@
       slow: 'Still loading. You can wait or reload the page.',
     },
   };
+  const defaultLogo = logo.getAttribute('src');
+  const cnTrial = new URLSearchParams(location.search).get('preview') === 'iaa';
   let language = (navigator.language || 'en').toLowerCase().split('-')[0];
   const copy = (key, zh) => localized[language]?.[key] ?? zh;
   function applyLanguage(next) {
     language = Object.hasOwn(localized, next) || next === 'zh' ? next : 'en';
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+    if (logo.dataset.zh) {
+      const chinese = language === 'zh';
+      logo.alt = cnTrial ? '砰砰幽灵' : chinese ? '神枪手波迪' : 'Bodie Boo';
+      logo.src = cnTrial ? logo.dataset.cn : chinese ? logo.dataset.zh : defaultLogo;
+      document.title = logo.alt + (chinese || cnTrial ? ' · 网页试玩' : '');
+      document.querySelector('meta[name="description"]').content = logo.alt + ' · ' + copy('hint', '开局自动攻击，长按进入子弹时间');
+    }
     const hint = copy('hint', '开局自动攻击，长按进入子弹时间');
     $('control-hint').textContent = hint;
     $('play-hint').replaceChildren(hint, document.createElement('br'), copy('save', '推荐竖屏 · 各浏览器独立保存进度'));
