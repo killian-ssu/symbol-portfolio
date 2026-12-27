@@ -231,6 +231,24 @@
         matchWebGLToCanvasSize: true,
         showBanner(message, type) { if (type === 'error') fail(copy('failed', '游戏遇到问题，请重新加载。')); else console.warn(message); }
       };
+      // Only the Mac's opt-in local phone preview supplies this list. The hosted
+      // game continues to request its bundles on demand through Unity.
+      if (build.previewArt && !tapH5 && location.protocol === 'http:') {
+        const assets = await Promise.all(build.previewArt.map(async ({file, bytes}) => {
+          if (!/^(home|activities|pages|campaign)-[a-f0-9]{20}\.bundle$/.test(file)) {
+            throw new Error(copy('invalid', '美术资源名称无效，请重新加载。'));
+          }
+          const response = await originalFetch('./StreamingAssets/noon-art/' + file);
+          if (!response.ok) throw new Error(copy('download', '资源下载中断，请重新加载。'));
+          const data = new Uint8Array(await response.arrayBuffer());
+          if (data.length !== bytes) throw new Error(copy('invalid', '资源不完整，请重新加载。'));
+          return {file, data};
+        }));
+        config.preRun = [runtime => {
+          runtime.FS_createPath('/', 'noon-preview', true, true);
+          for (const {file, data} of assets) runtime.FS_createDataFile('/noon-preview', file, data, true, false, true);
+        }];
+      }
       await new Promise((resolve, reject) => {
         const script = document.createElement('script'); script.src = build.loader;
         script.onload = resolve; script.onerror = () => reject(new Error(copy('download', '下载失败，请检查网络后重试。'))); document.head.appendChild(script);
