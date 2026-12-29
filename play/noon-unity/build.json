@@ -1,32 +1,32 @@
 {
-  "loader": "Build/93bc38c067b2fbb56cad57a19d770f87.loader.js",
+  "loader": "Build/d14b6bbc7a542b621794f0424b9e9b2a.loader.js",
   "config": {
-    "dataUrl": "Build/d7223ed61c88cc11a03543ee05f077c0.data.unityweb",
-    "frameworkUrl": "Build/f9f59ccf03e5b1c11a2dec5db738a069.framework.js.unityweb",
-    "codeUrl": "Build/2ebc16304545e8d456f65c178016e1c1.wasm.unityweb",
+    "dataUrl": "Build/144db03e0f17f199d5f3aa0ce57b1db6.data.unityweb",
+    "frameworkUrl": "Build/5467e01248313f551de3b61f593ef3b6.framework.js.unityweb",
+    "codeUrl": "Build/5fe7b43af3c2bb4cfcf0806c77d44f94.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "Bodie Boo",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/d7223ed61c88cc11a03543ee05f077c0.data.unityweb": {
-      "bytes": 43312489,
+    "Build/144db03e0f17f199d5f3aa0ce57b1db6.data.unityweb": {
+      "bytes": 43286673,
       "parts": [
         {
-          "url": "Build/d7223ed61c88cc11a03543ee05f077c0.data.unityweb.part-000",
+          "url": "Build/144db03e0f17f199d5f3aa0ce57b1db6.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "5cdfc5f1176323e261e5e4cf17598dd59de01c6e29d0c68f35980a12480987b1"
+          "sha256": "1495db871ca21c01c2fd009c5b9c78497f2b5ed2e25e2ab09992718809bc0674"
         },
         {
-          "url": "Build/d7223ed61c88cc11a03543ee05f077c0.data.unityweb.part-001",
+          "url": "Build/144db03e0f17f199d5f3aa0ce57b1db6.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "e3052439aefb9c0cfafd550a6190c05b7414a81655cb04a1796376bfb56b67d8"
+          "sha256": "8b575d7a1d359bf214e3f111cfb88f22eed53e491bcc603b89ab3efc3ad82698"
         },
         {
-          "url": "Build/d7223ed61c88cc11a03543ee05f077c0.data.unityweb.part-002",
-          "bytes": 9758057,
-          "sha256": "419fb182d236bc81b06b452fe127bb538741fe265206dd2ad2dc803c55fe0913"
+          "url": "Build/144db03e0f17f199d5f3aa0ce57b1db6.data.unityweb.part-002",
+          "bytes": 9732241,
+          "sha256": "43b0bf2917c5f0f127a05f4b348cb609dd8eb00eb7c044ae5cac79b5d6894218"
         }
       ]
     }
