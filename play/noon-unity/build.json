@@ -1,32 +1,32 @@
 {
-  "loader": "Build/2b432c4bf7de53fb88504069c89dacf6.loader.js",
+  "loader": "Build/e005f23037baf3619259682689a029af.loader.js",
   "config": {
-    "dataUrl": "Build/b7bbbe62fc9952d2a2544dace3314687.data.unityweb",
+    "dataUrl": "Build/e9fb49e4fd990b44b28228f87aa079f5.data.unityweb",
     "frameworkUrl": "Build/5d465263eefc7e7563fedd263487955d.framework.js.unityweb",
-    "codeUrl": "Build/98c1032be84569037115ac8e26738ee0.wasm.unityweb",
+    "codeUrl": "Build/f629007c75247764d3d3e7cb5810ee58.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "Bodie Boo",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/b7bbbe62fc9952d2a2544dace3314687.data.unityweb": {
-      "bytes": 43289457,
+    "Build/e9fb49e4fd990b44b28228f87aa079f5.data.unityweb": {
+      "bytes": 43314084,
       "parts": [
         {
-          "url": "Build/b7bbbe62fc9952d2a2544dace3314687.data.unityweb.part-000",
+          "url": "Build/e9fb49e4fd990b44b28228f87aa079f5.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "a8277efe8e75376532eb2d3ba4bec865f3322c24f03b5cfbba7f5b2c14938d33"
+          "sha256": "2921932491d4f49705bf3e0dce586f19e6589388443fd08fdf5650b1674909b3"
         },
         {
-          "url": "Build/b7bbbe62fc9952d2a2544dace3314687.data.unityweb.part-001",
+          "url": "Build/e9fb49e4fd990b44b28228f87aa079f5.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "1ae0dfa41336282dafb89a892384b42ea12598d83ed15022ef9642582fa7d453"
+          "sha256": "6240ab64164bcb2e294c6013e5ee7501475a836bd853e63606d41f5275090483"
         },
         {
-          "url": "Build/b7bbbe62fc9952d2a2544dace3314687.data.unityweb.part-002",
-          "bytes": 9735025,
-          "sha256": "78cff52372c8a5d407998cc6d1d7e26c740979145ed86618823b2a8429a931a6"
+          "url": "Build/e9fb49e4fd990b44b28228f87aa079f5.data.unityweb.part-002",
+          "bytes": 9759652,
+          "sha256": "99b6f7f7ea188318d25e4282d9d4d45242c403af38e72dae010184b92e8a6a76"
         }
       ]
     }
