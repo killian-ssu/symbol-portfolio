@@ -1,32 +1,32 @@
 {
   "loader": "Build/de78e525e897b13af770b0612f1d0561.loader.js",
   "config": {
-    "dataUrl": "Build/af7f0e082f9eedc8f6ed4366bcf483b2.data.unityweb",
+    "dataUrl": "Build/ddc0f07e8a0dcd657265b311ac8c6c20.data.unityweb",
     "frameworkUrl": "Build/5f0d959173370d669fd42c26b044a991.framework.js.unityweb",
-    "codeUrl": "Build/08d06bc2f5f37288f65228fce0055c0c.wasm.unityweb",
+    "codeUrl": "Build/a85ebd12d530f019a96a431cfd04fcfd.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "Bodie Boo",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/af7f0e082f9eedc8f6ed4366bcf483b2.data.unityweb": {
-      "bytes": 43320372,
+    "Build/ddc0f07e8a0dcd657265b311ac8c6c20.data.unityweb": {
+      "bytes": 43321575,
       "parts": [
         {
-          "url": "Build/af7f0e082f9eedc8f6ed4366bcf483b2.data.unityweb.part-000",
+          "url": "Build/ddc0f07e8a0dcd657265b311ac8c6c20.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "f7c4ac788e68d8982b593a24abb8dfdb3928d2c78d5df096ecc7251ca10cceac"
+          "sha256": "7d1e948b0bb6b396550cdc8c31d149db14651d8e9b8fdbaa7aa47b3da664ec15"
         },
         {
-          "url": "Build/af7f0e082f9eedc8f6ed4366bcf483b2.data.unityweb.part-001",
+          "url": "Build/ddc0f07e8a0dcd657265b311ac8c6c20.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "72852a630c76bd9a4674e5366b7beb6e14332a04e2f09b26594c07a99dfc92b6"
+          "sha256": "76275d6289c41fea178c8a92e08a76ff74c386208f79e94ac736360f525fb5ca"
         },
         {
-          "url": "Build/af7f0e082f9eedc8f6ed4366bcf483b2.data.unityweb.part-002",
-          "bytes": 9765940,
-          "sha256": "35c1a493c2d9160675e392c2e3379e2dd90d8499792468c73120afdde6ea6d5e"
+          "url": "Build/ddc0f07e8a0dcd657265b311ac8c6c20.data.unityweb.part-002",
+          "bytes": 9767143,
+          "sha256": "e8373ba1cbaec0063a2c21e0a73c2c24032f3389238a447601179c8ac0081a87"
         }
       ]
     }
