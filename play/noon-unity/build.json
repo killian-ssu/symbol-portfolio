@@ -1,32 +1,32 @@
 {
-  "loader": "Build/087247de926dbabb85d3146afbcdd137.loader.js",
+  "loader": "Build/9bf76163fb909fd5a0ccdcdae0a094aa.loader.js",
   "config": {
-    "dataUrl": "Build/06579776645983e8b4a119cfbc907b0f.data.unityweb",
+    "dataUrl": "Build/01b7c1df19df6fc94a6c617460e27c4c.data.unityweb",
     "frameworkUrl": "Build/f708580bc54c516c9cd06d78d5ca3180.framework.js.unityweb",
-    "codeUrl": "Build/02ce372f989e4fd64e9bbd73f01a39f1.wasm.unityweb",
+    "codeUrl": "Build/7b159211dc20242c834c91e4ad780714.wasm.unityweb",
     "streamingAssetsUrl": "StreamingAssets",
     "companyName": "Noon",
     "productName": "Bodie Boo",
     "productVersion": "web-preview"
   },
   "chunked": {
-    "Build/06579776645983e8b4a119cfbc907b0f.data.unityweb": {
-      "bytes": 44541603,
+    "Build/01b7c1df19df6fc94a6c617460e27c4c.data.unityweb": {
+      "bytes": 44541729,
       "parts": [
         {
-          "url": "Build/06579776645983e8b4a119cfbc907b0f.data.unityweb.part-000",
+          "url": "Build/01b7c1df19df6fc94a6c617460e27c4c.data.unityweb.part-000",
           "bytes": 16777216,
-          "sha256": "ff13f51acc858fc5d66e13978da0843edd5e36b09b6bdb14055adb64f8e17938"
+          "sha256": "22338efb0ff700426764752539b89754ba5f2823752d4f66d22f36cc67eac9be"
         },
         {
-          "url": "Build/06579776645983e8b4a119cfbc907b0f.data.unityweb.part-001",
+          "url": "Build/01b7c1df19df6fc94a6c617460e27c4c.data.unityweb.part-001",
           "bytes": 16777216,
-          "sha256": "adada0a06b5658d77a81ab836970656db6ebb7362121df23a50db0b8e634943a"
+          "sha256": "e1cf70bd000cb74d2047daa34cfcb2f65214dbd20fb5e9dab925eed88d9e0786"
         },
         {
-          "url": "Build/06579776645983e8b4a119cfbc907b0f.data.unityweb.part-002",
-          "bytes": 10987171,
-          "sha256": "13e844c068c088ab4946da9f4f58e509d0aff99bf70082bce7ca23653b1e586e"
+          "url": "Build/01b7c1df19df6fc94a6c617460e27c4c.data.unityweb.part-002",
+          "bytes": 10987297,
+          "sha256": "13120fe72008c7448c8613f231cf4fa70c88031134fa8822e90ec538387aa1bc"
         }
       ]
     }
